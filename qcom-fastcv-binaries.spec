@@ -7,12 +7,12 @@
 %global __provides_exclude_from ^(%{_libdir}|%{_datadir})/.*dsp/.*$
 
 Name:           qcom-fastcv-binaries
-Version:        1.8.10
-Release:        2%{?dist}
+Version:        1.8.12
+Release:        1%{?dist}
 Summary:        Qualcomm FastCV - DSP binaries and optimized CV library
 License:        LicenseRef-Qualcomm-nologin-binaries
 URL:            https://www.qualcomm.com/developer/software/qualcomm-fastcv-sdk
-Source0:        https://qartifactory-edge.qualcomm.com/artifactory/qsc_releases/software/chip/component/computervision-fastcv.qclinux.0.1/260928/prebuilt_trixie/qcom-fastcv-binaries_1.8.10_arm64.tar.gz
+Source0:        https://qartifactory-edge.qualcomm.com/artifactory/qsc_releases/software/chip/component/computervision-fastcv.qclinux.0.1/261117/prebuilt_trixie/qcom-fastcv-binaries_1.8.12_arm64.tar.gz
 
 ExclusiveArch:  aarch64
 
@@ -65,8 +65,8 @@ This package contains a test utility.
 
 %install
 # DSP binaries (qcom-fastcv-binaries)
-install -d %{buildroot}%{_libdir}/dsp
-cp -a qcom-fastcv-binaries1/arm64/usr/lib/dsp/. %{buildroot}%{_libdir}/dsp/
+install -d %{buildroot}%{_datadir}/hexagon-dsp
+cp -a qcom-fastcv-binaries1/arm64/usr/share/hexagon-dsp/. %{buildroot}%{_datadir}/hexagon-dsp/
 
 # Shared libraries (libfastcvopt1)
 install -d %{buildroot}%{_libdir}
@@ -92,7 +92,7 @@ find %{buildroot} -name '*.la' -delete
 
 %files
 %license LICENSE.qcom-2
-%{_libdir}/dsp/
+%{_datadir}/hexagon-dsp/
 
 %files -n libfastcvopt1
 %license LICENSE.qcom-2
@@ -113,6 +113,11 @@ find %{buildroot} -name '*.la' -delete
 %{_bindir}/fastcv_simple_test64
 
 %changelog
+* Mon Nov 23 2026 Sandeep Singh <sasingh@qti.qualcomm.com> - 1.8.12-1
+- Update the DSP libs installation path from libdir to datadir
+  (/usr/share/hexagon-dsp).
+- Drop the legacy /usr/lib/dsp/cdsp/cv (Kailua) DSP libs.
+
 * Fri Nov 13 2026 Pulkit Singh Tak <ptak@qti.qualcomm.com> - 1.8.10-2
 - Exclude DSP binaries from automatic RPM dependency generation.
 
